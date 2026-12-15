@@ -739,6 +739,34 @@
     }
   });
 
+  // Mouse Wheel / Trackpad Scroll to Change Slides (Web)
+  let lastWheelTime = 0;
+  el.slideViewport.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaY) < 18) return;
+
+      // Respect internal scroll if any card overflows on very small heights
+      const inner = e.target.closest('.islamic-inner');
+      if (inner && inner.scrollHeight > inner.clientHeight + 2) {
+        const atTop = inner.scrollTop <= 1;
+        const atBottom = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 1;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) {
+          return;
+        }
+      }
+
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelTime < 420) return;
+      lastWheelTime = now;
+
+      if (e.deltaY > 0) nextSlide();
+      else prevSlide();
+    },
+    { passive: false }
+  );
+
   let touchStartX = 0;
   let touchStartY = 0;
   el.slideViewport.addEventListener(
