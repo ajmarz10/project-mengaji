@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+  <title>Portal Mengaji — Al-Ma'thurat Slideshow Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div class="progress-bar-track" aria-hidden="true">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <!-- Responsive Portal Shell: Permanent Sidebar (Desktop) + Slide-over Drawer (Mobile) -->
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <!-- Pustaka Sidebar (Always open on Desktop, Slide-over Drawer on Mobile) -->
+    <aside class="pustaka-sidebar" id="pustakaSidebar" aria-label="Pustaka Portal Mengaji">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <span class="sidebar-emblem" aria-hidden="true">۞</span>
+          <div>
+            <h2 class="sidebar-title">Portal Mengaji</h2>
+            <p class="sidebar-sub">Pustaka Wirid &amp; Surah Pilihan</p>
+          </div>
+        </div>
+        <button class="sidebar-close" id="btnCloseSidebar" title="Tutup Pustaka" aria-label="Tutup Pustaka">✕</button>
+      </div>
+
+      <div class="sidebar-body" id="bookList">
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Wirid &amp; Doa Utama</div>
+          <div class="book-list">
+            <button class="book-card active" data-book="mathurat" type="button">
+              <span class="book-spine-tag emerald"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Al-Ma'thurat</div>
+                <div class="book-card-meta">Wirid Pagi &amp; Petang • 26 Slaid</div>
+              </div>
+              <span class="book-badge live">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="dhuha" type="button">
+              <span class="book-spine-tag gold"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Dhuha</div>
+                <div class="book-card-meta">Niat, Panduan &amp; Doa • 4 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="khatam" type="button">
+              <span class="book-spine-tag gold"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Khatam Al-Quran</div>
+                <div class="book-card-meta">Adab &amp; Doa • 4 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Surah-Surah Pilihan</div>
+          <div class="book-list">
+            <button class="book-card" data-book="al-mulk" type="button">
+              <span class="book-spine-tag sapphire"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Surah Al-Mulk</div>
+                <div class="book-card-meta">30 Ayat • 14 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="al-waqiah" type="button">
+              <span class="book-spine-tag plum"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Surah Al-Waqiah</div>
+                <div class="book-card-meta">96 Ayat • 17 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="yasin" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Surah Yasin</div>
+                <div class="book-card-meta">83 Ayat • 29 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="al-kahfi" type="button">
+              <span class="book-spine-tag emerald"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Surah Al-Kahfi</div>
+                <div class="book-card-meta">10 Awal &amp; 10 Akhir • 6 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="as-sajdah" type="button">
+              <span class="book-spine-tag sapphire"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Surah As-Sajdah</div>
+                <div class="book-card-meta">30 Ayat • 15 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Doa-Doa Harian</div>
+          <div class="book-list">
+            <button class="book-card" data-book="doa-tidur" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Tidur &amp; Bangun</div>
+                <div class="book-card-meta">2 Doa • 2 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="doa-tandas" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Masuk &amp; Keluar Tandas</div>
+                <div class="book-card-meta">2 Doa • 2 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="doa-makan" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Sebelum &amp; Selepas Makan</div>
+                <div class="book-card-meta">2 Doa • 2 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="doa-rumah" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Keluar &amp; Masuk Rumah</div>
+                <div class="book-card-meta">2 Doa • 2 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="doa-masjid" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Kenderaan &amp; Masjid</div>
+                <div class="book-card-meta">3 Doa • 2 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+
+            <button class="book-card" data-book="doa-pilihan" type="button">
+              <span class="book-spine-tag teal"></span>
+              <div class="book-card-info">
+                <div class="book-card-title">Doa Ibu Bapa &amp; Pilihan</div>
+                <div class="book-card-meta">3 Doa • 2 Slaid</div>
+              </div>
+              <span class="book-badge live hidden">Aktif</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Content Area -->
+    <div class="main-area" id="mainArea">
+      <!-- Main Slideshow Stage -->
+      <main class="stage" id="stage">
+        <!-- Left / Right Slide Arrows -->
+        <button class="side-nav side-prev" id="sidePrev" title="Slaid Sebelumnya (←)" aria-label="Slaid Sebelumnya">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button class="side-nav side-next" id="sideNext" title="Slaid Seterusnya (→)" aria-label="Slaid Seterusnya">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Slide Deck Viewport (2 Slides Side-by-Side on Desktop, 1 on Mobile) -->
+        <div class="slide-viewport" id="slideViewport">
+          <div class="slide-pair" id="slidePair" aria-live="polite">
+            <div class="slide-frame" id="slideFrameLeft">
+              <article class="slide-card" id="slideCardLeft"></article>
+            </div>
+            <div class="slide-frame" id="slideFrameRight">
+              <article class="slide-card" id="slideCardRight"></article>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Minimal Floating Controls: Morning / Evening Switch (+ Mobile Pustaka Drawer Button) -->
+      <div class="floating-controls" role="group" aria-label="Mod Bacaan Pagi atau Petang">
+        <button class="floating-pustaka-btn" id="btnPustaka" title="Buka Pustaka" aria-label="Buka Pustaka">
+          ☰
+        </button>
+        <div class="period-switch" id="periodSwitch">
+          <button class="period-opt active" type="button" data-period="pagi" id="btnPagi">
+            <span>☀️</span>
+            <span>Pagi</span>
+          </button>
+          <button class="period-opt" type="button" data-period="petang" id="btnPetang">
+            <span>🌙</span>
+            <span>Petang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="dhuha.js"></script>
+  <script src="surahs.js"></script>
+  <script src="kahfi.js"></script>
+  <script src="khatam.js"></script>
+  <script src="doa_harian.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
